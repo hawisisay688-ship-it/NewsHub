@@ -1,7 +1,5 @@
 
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <style name="Theme.NewsHub"
         parent="Theme.MaterialComponents.DayNight.NoActionBar">
 
@@ -14,5 +12,5 @@
         <item name="android:windowLightStatusBar">false</item>
 
     </style>
-
 </resources>
+
