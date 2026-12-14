@@ -9,6 +9,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.app.AlertDialog;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -56,6 +57,7 @@ public class MainActivity extends AppCompatActivity {
 
         tabs.addView(ethiopia,
                 new LinearLayout.LayoutParams(0, -2, 1));
+
         tabs.addView(international,
                 new LinearLayout.LayoutParams(0, -2, 1));
 
@@ -68,7 +70,10 @@ public class MainActivity extends AppCompatActivity {
         newsContainer.setPadding(16, 12, 16, 16);
 
         scroll.addView(newsContainer);
-        main.addView(scroll);
+
+        main.addView(scroll,
+                new LinearLayout.LayoutParams(
+                        -1, 0, 1));
 
         ethiopia.setOnClickListener(v ->
                 showCategory("Ethiopian News"));
@@ -76,12 +81,13 @@ public class MainActivity extends AppCompatActivity {
         international.setOnClickListener(v ->
                 showCategory("International News"));
 
-        showCategory("Latest News");
-
         setContentView(main);
+
+        showCategory("Latest News");
     }
 
     private void showCategory(String category) {
+
         newsContainer.removeAllViews();
 
         TextView title = new TextView(this);
@@ -93,18 +99,76 @@ public class MainActivity extends AppCompatActivity {
 
         newsContainer.addView(title);
 
-        TextView message = new TextView(this);
-        message.setText(
-                "Welcome to NewsHub!\n\n" +
-                "Your news articles will appear here.\n\n" +
-                "Stay informed with Ethiopian and " +
-                "international news."
-        );
-        message.setTextSize(17);
-        message.setTextColor(Color.DKGRAY);
-        message.setPadding(18, 24, 18, 24);
-        message.setBackgroundColor(Color.WHITE);
+        TextView notice = new TextView(this);
+        notice.setText("DEMO CONTENT - Sample stories");
+        notice.setTextSize(12);
+        notice.setTextColor(Color.GRAY);
+        notice.setPadding(8, 0, 8, 12);
 
-        newsContainer.addView(message);
+        newsContainer.addView(notice);
+
+        if (category.equals("Ethiopian News")) {
+
+            addStory("Community Development",
+                    "A sample story about community development and local information in Ethiopia.");
+
+            addStory("Education Updates",
+                    "A sample story about education, learning opportunities and schools.");
+
+            addStory("Technology in Ethiopia",
+                    "A sample story about technology and digital innovation.");
+
+        } else if (category.equals("International News")) {
+
+            addStory("World Updates",
+                    "A sample story about international events and global developments.");
+
+            addStory("Science and Technology",
+                    "A sample story about scientific discoveries and technology.");
+
+            addStory("Global Environment",
+                    "A sample story about environmental awareness around the world.");
+
+        } else {
+
+            addStory("Ethiopian Headlines",
+                    "Explore sample local news and information from Ethiopia.");
+
+            addStory("International Headlines",
+                    "Explore sample news topics from around the world.");
+        }
+    }
+
+    private void addStory(String headline, String description) {
+
+        TextView story = new TextView(this);
+
+        story.setText(headline + "\n\n" +
+                description + "\n\nTap to read more");
+
+        story.setTextSize(16);
+        story.setTextColor(Color.DKGRAY);
+        story.setPadding(18, 20, 18, 20);
+        story.setBackgroundColor(Color.WHITE);
+        story.setElevation(3);
+
+        LinearLayout.LayoutParams params =
+                new LinearLayout.LayoutParams(
+                        -1, -2);
+
+        params.setMargins(0, 0, 0, 16);
+
+        newsContainer.addView(story, params);
+
+        story.setOnClickListener(v -> {
+
+            new AlertDialog.Builder(this)
+                    .setTitle(headline)
+                    .setMessage(description +
+                            "\n\nThis is demonstration content. Live article content will be added when the news API is connected.")
+                    .setPositiveButton("Close", null)
+                    .show();
+
+        });
     }
 }
