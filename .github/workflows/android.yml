@@ -3,7 +3,8 @@ name: Build NewsHub Android App
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build:
@@ -23,12 +24,24 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
+      - name: Check API Key
+        run: |
+          if [ -z "$NEWSDATA_API_KEY" ]; then
+            echo "API KEY IS MISSING"
+            exit 1
+          else
+            echo "API KEY IS AVAILABLE"
+          fi
+        env:
+          NEWSDATA_API_KEY: ${{ secrets.NEWSDATA_API_KEY }}
 
       - name: Build APK
         run: gradle assembleDebug
